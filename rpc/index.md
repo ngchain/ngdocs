@@ -1,5 +1,9 @@
 ---
 title: JSON-RPC Reference
+description: >-
+  The complete ngcore JSON-RPC method reference — chain and state queries,
+  private-mempool transaction composition (commit–reveal), tracing, WebSocket
+  subscriptions, mining, and the anvil-style fork tool's dev_ namespace.
 outline: [2, 3]
 ---
 

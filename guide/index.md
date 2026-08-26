@@ -1,5 +1,10 @@
 ---
 title: Guide
+description: >-
+  Get started with ngchain: build and run a node, create keys under classical
+  or post-quantum signature schemes, send private-by-default transactions,
+  deploy and upgrade WebAssembly contracts, and fork a live chain for
+  debugging.
 outline: [2, 3]
 ---
 
