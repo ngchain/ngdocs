@@ -122,7 +122,7 @@ until they land. The cli's `send`/`deploy`/`destroy` drive this in one call.
 | `ng_sendCommitment` | pool + gossip a signed blind commitment |
 | `ng_sendReveal` | hand a signed reveal to this node to relay (retargeted per block, no re-signing) until it lands |
 | `ng_sendPrivateTx` | one-call fire-and-forget: relay a commitment and its reveal together |
-| `ng_suggestFee` | this node's relay fee floor (`minFeePerByte`, decimal raw units); pass a `rawTx` to get the exact `minFee` that tx must carry |
+| `ng_suggestFee` | fee rates in decimal raw units: this node's relay floor `minFeePerByte` **and** the consensus `baseFee` the next block will carry ([fee market](https://paper.ngchain.org/spec/#feemarket)); pass a `rawTx` to get the exact `minFee` = max(floor, baseFee)·bytes that tx must pay — the whole fee is burned |
 | `ng_publicKeyToAddress` | derive the bs58 address of a public key |
 
 ### Node & mempool

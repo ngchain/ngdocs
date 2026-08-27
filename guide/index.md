@@ -78,6 +78,17 @@ other export is an ordinary callable method.
 ./ngcore cli call --contract <bs58> --entry balance_of
 ```
 
+**On-chain host capabilities.** Beyond `kv` storage and `coin` transfers, a
+contract can hash (`crypto.blake3`), verify signatures of any account scheme
+**plus P-256** for [passkey / WebAuthn](https://paper.ngchain.org/spec/#primitives)
+account-abstraction contracts (`crypto.verify`), and read a bias-resistant
+[randomness seed](https://paper.ngchain.org/spec/#beacon) (`crypto.random`, the
+parent block's commit–reveal RANDAO — domain-separate it per draw). Note that
+growing a contract's `kv` locks a small refundable
+[storage deposit](https://paper.ngchain.org/spec/#staterent) from its own balance
+(refunded on delete / destroy), so keep deployed contracts funded. The full host
+ABI is in the [paper](https://paper.ngchain.org/spec/#vm).
+
 ## Fork & debug {#fork}
 
 `ngcore fork` forks a **running** chain lazily — state fetched per address on
